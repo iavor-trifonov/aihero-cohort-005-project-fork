@@ -10,6 +10,7 @@ describe("describeNoteDraft", () => {
       tooLong: false,
       empty: false,
       unchanged: false,
+      unsaved: true,
       canSave: true,
     });
   });
@@ -20,8 +21,9 @@ describe("describeNoteDraft", () => {
       canSave: false,
     });
     expect(describeNoteDraft("   \n ", null)).toMatchObject({
-      length: 5,
+      length: 0,
       empty: true,
+      unsaved: false,
       canSave: false,
     });
   });
@@ -29,6 +31,7 @@ describe("describeNoteDraft", () => {
   it("does not offer a save when the box holds the saved note", () => {
     expect(describeNoteDraft("my note", "my note")).toMatchObject({
       unchanged: true,
+      unsaved: false,
       canSave: false,
     });
   });
@@ -43,6 +46,7 @@ describe("describeNoteDraft", () => {
   it("offers a save once the saved note is edited", () => {
     expect(describeNoteDraft("my note, edited", "my note")).toMatchObject({
       unchanged: false,
+      unsaved: true,
       canSave: true,
     });
   });
@@ -61,9 +65,9 @@ describe("describeNoteDraft", () => {
     });
   });
 
-  it("measures the limit after trimming, like the save action", () => {
+  it("counts and measures the limit after trimming, like the save action", () => {
     expect(describeNoteDraft("  abcde  ", null, 5)).toMatchObject({
-      length: 9,
+      length: 5,
       tooLong: false,
       canSave: true,
     });

@@ -1,5 +1,5 @@
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
-import { describe, type NoteDraft } from "./lib/describe";
+import { describeDraft, type NoteDraft } from "./lib/describe";
 
 export type { NoteDraft };
 
@@ -13,5 +13,5 @@ export function describeNoteDraft(
   savedBody: string | null,
   limit: number = MAX_NOTE_LENGTH
 ): NoteDraft {
-  return describe(draft, savedBody, limit);
+  return describeDraft(draft, savedBody, limit);
 }

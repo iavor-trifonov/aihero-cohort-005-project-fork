@@ -1,16 +1,16 @@
 export type NoteDraft = {
-  /** Characters in the box, as the counter shows them. */
+  /** Measured after trimming, the same way the save action measures it. */
   length: number;
   limit: number;
-  /** Measured after trimming, the same way the save action measures it. */
   tooLong: boolean;
   empty: boolean;
   /** The box still holds what was last saved (saved notes are stored trimmed). */
   unchanged: boolean;
+  unsaved: boolean;
   canSave: boolean;
 };
 
-export function describe(
+export function describeDraft(
   draft: string,
   savedBody: string | null,
   limit: number
@@ -21,11 +21,12 @@ export function describe(
   const unchanged = savedBody !== null && trimmed === savedBody;
 
   return {
-    length: draft.length,
+    length: trimmed.length,
     limit,
     tooLong,
     empty,
     unchanged,
+    unsaved: !unchanged && !empty,
     canSave: !tooLong && !empty && !unchanged,
   };
 }

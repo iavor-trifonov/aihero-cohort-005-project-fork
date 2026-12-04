@@ -7,8 +7,9 @@ import { Textarea } from "~/components/ui/textarea";
 import { LessonSectionHeading } from "~/components/lesson-section-heading";
 import { cn, formatRelativeTime } from "~/lib/utils";
 import { describeNoteDraft } from "~/modules/note-draft";
+import type { LessonPage } from "~/modules/lesson-page";
 
-export type LessonNoteData = { body: string; updatedAt: string } | null;
+export type LessonNoteData = LessonPage["note"];
 
 export function LessonNote({ note }: { note: LessonNoteData }) {
   const fetcher = useFetcher<{ ok: boolean; error?: string }>();
@@ -44,7 +45,7 @@ export function LessonNote({ note }: { note: LessonNoteData }) {
             <NoteStatus
               error={error}
               updatedAt={note?.updatedAt}
-              unsaved={!draft.unchanged && !draft.empty}
+              unsaved={draft.unsaved}
             />
             <span
               className={cn(
@@ -87,7 +88,7 @@ function NoteStatus({
   unsaved: boolean;
 }) {
   if (error) return <span className="text-xs text-destructive">{error}</span>;
-  if (unsaved && updatedAt)
+  if (unsaved)
     return (
       <span className="text-xs text-muted-foreground">Unsaved changes</span>
     );
